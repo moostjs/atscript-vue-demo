@@ -1,0 +1,8 @@
+node_modules/
+dist/
+teahouse.db*
+*.as.d.ts
+atscript.d.ts
+tables.gen.ts
+.vscode/
+.idea/
