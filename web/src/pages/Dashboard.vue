@@ -83,7 +83,7 @@ void load()
 .bar:hover .fill {
   filter: brightness(1.12);
 }
-:global(.dark) .fill {
+:global(.dark .fill) {
   background: #3987e5;
 }
 </style>

@@ -2,7 +2,7 @@
 import { computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 
-import { loadMe } from '../api'
+import { loadMe, me } from '../api'
 import WorkflowForm from '../components/WorkflowForm.vue'
 
 const route = useRoute()
@@ -19,7 +19,8 @@ const as = (name: string) => router.replace({ query: { ...route.query, username:
 
 async function done() {
   await loadMe()
-  await router.push(typeof route.query.next === 'string' ? route.query.next : '/')
+  // without a user the server has sent us on: "Forgot password?" ends this workflow too
+  if (me.value) await router.push(typeof route.query.next === 'string' ? route.query.next : '/')
 }
 </script>
 
