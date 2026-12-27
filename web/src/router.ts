@@ -6,6 +6,7 @@ export const router = createRouter({
   history: createWebHistory(),
   routes: [
     { path: '/', component: () => import('./pages/Dashboard.vue') },
+    { path: '/sales', component: () => import('./pages/Sales.vue') },
     { path: '/orders', component: () => import('./pages/Orders.vue') },
     { path: '/orders/new', component: () => import('./pages/NewOrder.vue') },
     { path: '/orders/:id', component: () => import('./pages/Order.vue') },

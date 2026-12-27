@@ -15,7 +15,7 @@ export class MeController {
     const allows = async (resource: string, action: string) => (await access.evaluate({ resource, action })).allowed
     const { userId, effectiveRoles } = await access.principal()
     const reads: string[] = []
-    for (const table of ['OrderRow', 'Product', 'Customer', 'Category', 'Member']) {
+    for (const table of ['OrderRow', 'OrderLineRow', 'Product', 'Customer', 'Category', 'Member']) {
       if (await allows(table, 'query')) reads.push(table)
     }
     return {

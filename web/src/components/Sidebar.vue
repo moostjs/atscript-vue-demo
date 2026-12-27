@@ -7,6 +7,7 @@ import { apiDescription, repository } from '../source'
 
 // The server says which tables this user may read; the menu follows.
 const pages = [
+  { to: '/sales', text: 'Sales', icon: 'i-ph:chart-line-up', table: 'OrderLineRow' },
   { to: '/orders', text: 'Orders', icon: 'i-ph:receipt', table: 'OrderRow' },
   { to: '/products', text: 'Products', icon: 'i-ph:package', table: 'Product' },
   { to: '/customers', text: 'Customers', icon: 'i-ph:storefront', table: 'Customer' },

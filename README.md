@@ -38,7 +38,8 @@ To begin again with fresh data, stop the server and delete `teahouse.db`.
 3. Order for more than € 500. The order now waits. Open the **Outbox**, where the emails of this demo are, sign in as `ann`, and follow the link.
 4. As `ann`, open the same product in two tabs and save both. The second one is told that someone was faster.
 5. Filter and sort a table, and save the view under a name.
-6. Change something: give `Product` in [`catalog.as`](models/catalog.as) a field, such as
+6. Open **Sales** as `ann`, as `sam` and as `wim`. The totals are those of all orders, of the north, and packs without amounts. Click on a tile, on a bar and on a group, and export the page to Excel.
+7. Change something: give `Product` in [`catalog.as`](models/catalog.as) a field, such as
 
    ```atscript
    @meta.label 'Best before'
@@ -49,6 +50,8 @@ To begin again with fresh data, stop the server and delete `teahouse.db`.
 
 ![A new order: the server says that there is not enough in stock](docs/new-order.png)
 
+![The sales of a year, in tiles, charts and groups](docs/sales.png)
+
 ## Where to look
 
 Every page of the application names the files it is made of. The whole server is about 20 small files:
@@ -58,7 +61,8 @@ Every page of the application names the files it is made of. The whole server is
 | a table in the smallest form | [`categories.controller.ts`](server/catalog/categories.controller.ts) |
 | buttons that run methods, one with a form | [`products.controller.ts`](server/catalog/products.controller.ts) |
 | who may see and do what | [`roles.ts`](server/accounts/roles.ts) |
-| a table over several others, and totals | [`orders.as`](models/orders.as), [`order-lines.controller.ts`](server/orders/order-lines.controller.ts) |
+| a table over several others | [`orders.as`](models/orders.as), [`order-lines.controller.ts`](server/orders/order-lines.controller.ts) |
+| tiles, charts, and groups with totals | [`Sales.vue`](web/src/pages/Sales.vue), and `@db.column.dimension` and `.measure` in [`orders.as`](models/orders.as) |
 | your own code with the database, in a transaction | [`orders.ts`](server/orders/orders.ts) |
 | forms in several steps, and an approval by email | [`new-order.workflow.ts`](server/orders/new-order.workflow.ts), [`new-order.as`](models/new-order.as) |
 | signing in, forgotten passwords, invitations | [`sign-in.workflow.ts`](server/accounts/sign-in.workflow.ts), [`accounts.ts`](server/accounts/accounts.ts) |

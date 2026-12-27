@@ -139,19 +139,33 @@ export interface OrderLineRow {
     @meta.label 'Order'
     orderId: OrderLine.orderId
 
+    // @db.column.dimension and .measure: what the tiles, charts and groups of the page "Sales" are made of
+    @meta.label 'Date'
+    @db.column.dimension
+    createdAt: Order.createdAt
+
     @meta.label 'Product'
+    @db.column.dimension
     product: Product.name
 
-    // @db.column.dimension and .measure: totals can be asked for, as "amount by category"
     @meta.label 'Category'
     @db.column.dimension
     category: Category.name
 
+    @meta.label 'Customer'
+    @db.column.dimension
+    customer: Customer.name
+
     @meta.label 'Region'
+    @ui.literalLabel 'north', 'North'
+    @ui.literalLabel 'south', 'South'
     @db.column.dimension
     region: Customer.region
 
     @meta.label 'Status'
+    @ui.literalLabel 'open', 'Open'
+    @ui.literalLabel 'shipped', 'Shipped'
+    @ui.literalLabel 'cancelled', 'Cancelled'
     @db.column.dimension
     status: Order.status
 

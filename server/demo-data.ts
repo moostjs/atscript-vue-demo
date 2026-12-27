@@ -30,6 +30,9 @@ const CUSTOMERS = [
   ['Salon Mistral', 'south', 'Rue Paradis 17', 'Marseille', 'France'], ['Olive & Leaf', 'south', 'Ermou 30', 'Athens', 'Greece'],
 ] as const
 
+const ORDERS = 600
+const DAYS = 760
+
 /** Fills an empty database, so that there is something to look at. */
 export async function fillEmptyDatabase() {
   if (await users.findByHandle('ann')) return
@@ -62,19 +65,22 @@ export async function fillEmptyDatabase() {
   const products = await db.getTable(Product).findMany({ filter: {} })
   const customers = await db.getTable(Customer).findMany({ filter: {} })
   await db.getTable(Order).insertMany(
-    Array.from({ length: 60 }, (_, i) => {
+    Array.from({ length: ORDERS }, (_, i) => {
+      // two years in which the shop grows, and sells more tea in winter
+      const createdAt = Math.round(Date.now() - DAYS * (1 - (i / ORDERS) ** 0.8) * 86_400_000)
+      const most = [9, 10, 11, 0].includes(new Date(createdAt).getMonth()) ? 16 : 11
       const lines = Array.from({ length: randomInt(1, 4) }, () => {
         const { id, price } = products[randomInt(products.length)]!
-        const quantity = randomInt(1, 13)
+        const quantity = randomInt(1, most)
         return { productId: id, quantity, price, amount: euros(cents(price) * quantity) }
       })
       const customer = customers[randomInt(customers.length)]!
       return {
         customerId: customer.id,
-        status: i >= 48 ? 'open' : i % 9 === 0 ? 'cancelled' : 'shipped',
+        status: i >= ORDERS - 12 ? 'open' : i % 9 === 0 ? 'cancelled' : 'shipped',
         total: euros(lines.reduce((sum, line) => sum + cents(line.amount), 0)),
         enteredBy: customer.region === 'north' ? 'sam' : 'ann',
-        createdAt: Date.now() - (60 - i) * 36 * 3_600_000,
+        createdAt,
         lines,
       }
     }) as never

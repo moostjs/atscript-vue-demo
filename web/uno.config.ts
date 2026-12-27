@@ -7,6 +7,7 @@ const page = defineShortcuts({
   'nav-link': 'c8-flat flex items-center gap-$s px-$s py-$xs rounded-base no-underline select-none',
   'nav-link-active': 'scope-primary c8-flat-selected font-500',
   'page-narrow': 'w-full max-w-[640px] mx-auto flex flex-col gap-$m px-$l py-$l',
+  'page-wide': 'w-full max-w-[1080px] mx-auto flex flex-col gap-$m px-$l py-$l',
   'page-title': 'text-[1.54em] font-700 tracking-[-0.02em] m-0',
   card: 'layer-0 border-1 rounded-r2 p-$l',
   hint: 'text-callout text-current/70 m-0',

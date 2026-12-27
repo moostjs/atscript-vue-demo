@@ -7,7 +7,8 @@ const orders = 'models/orders.as'
 const roles = 'server/accounts/roles.ts'
 
 export const files = {
-  dashboard: ['server/orders/order-lines.controller.ts', orders, roles],
+  dashboard: ['web/src/pages/Dashboard.vue', orders, 'server/orders/order-lines.controller.ts', roles],
+  sales: ['web/src/pages/Sales.vue', orders, 'server/orders/order-lines.controller.ts'],
   products: ['server/catalog/products.controller.ts', catalog, roles],
   product: ['server/catalog/products.controller.ts', catalog],
   categories: ['server/catalog/categories.controller.ts', catalog],
