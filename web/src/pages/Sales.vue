@@ -5,7 +5,9 @@ import {
   AsExportButton,
   AsFilters,
   AsKpis,
+  AsPresetPicker,
   AsTableRoot,
+  STANDARD_PRESET_ID,
   useTableUrlQuery,
   type GroupingTotal,
   type KpiTile,
@@ -27,6 +29,20 @@ const grouping: TableGroupingInput = {
   totals: [{ fn: 'sum', field: 'amount' }, { fn: 'sum', field: 'quantity' }],
 }
 const twelveMonths = { createdAt: [{ type: 'bw' as const, value: ['month-11', 'month'] }] }
+// Saved views keep the filters, the groups and the choice in the second chart. These two are there for everybody.
+const filters = ['createdAt', 'category', 'product', 'customer']
+const preset = {
+  url: '/api/presets',
+  tableKey: 'sales',
+  systemPresets: [
+    { id: STANDARD_PRESET_ID, label: 'Last 12 months', content: { filters, filterOps: twelveMonths, grouping } },
+    {
+      id: 'customers',
+      label: 'By customer',
+      content: { filters, filterOps: twelveMonths, grouping: { ...grouping, by: ['customer', 'product'] }, charts: { top: { by: 'customer' } } },
+    },
+  ],
+}
 const total = ref<string | GroupingTotal>()
 // groups and filters are in the address, so that a link shows the same
 const query = useTableUrlQuery(useRoute(), useRouter())
@@ -39,7 +55,8 @@ const query = useTableUrlQuery(useRoute(), useRouter())
       url="/api/order-lines"
       :grouping="grouping"
       :filters="twelveMonths"
-      :filter-fields="['createdAt', 'category', 'product', 'customer']"
+      :filter-fields="filters"
+      :preset="preset"
       :force-filters="{ status: { $ne: 'cancelled' } }"
       :query-rows="false"
     >
@@ -49,13 +66,16 @@ const query = useTableUrlQuery(useRoute(), useRouter())
             <h1 class="page-title">Sales</h1>
             <MadeOf page="sales" />
           </div>
-          <AsExportButton format="xlsx" filename="sales" totals filters />
+          <div class="flex flex-wrap items-center gap-$s">
+            <AsPresetPicker />
+            <AsExportButton format="xlsx" filename="sales" totals filters />
+          </div>
         </div>
         <div class="flex flex-wrap gap-$s"><AsFilters /></div>
         <AsKpis v-model:total="total" compare="year" :tiles="tiles" />
         <div class="grid md:grid-cols-2 gap-$m">
           <AsChart by="createdAt" :total="total" />
-          <AsChart by="product" :total="total" :limit="8" />
+          <AsChart name="top" by="product" :by-choices="['product', 'category', 'customer', 'region']" :total="total" :limit="8" />
         </div>
         <AsAnalyticalTable label="Sales by group" />
       </div>
